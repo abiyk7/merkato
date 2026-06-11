@@ -1,0 +1,575 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Ethiopic','Segoe UI',sans-serif}
+.preview-wrap{display:flex;flex-direction:column;gap:32px;padding:16px 0}
+.label-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.device-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.08em}
+.device-pill{font-size:11px;padding:3px 10px;border-radius:50px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary)}
+
+/* ── WEB MOCKUP ── */
+.web-frame{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.w-topbar{background:#1A7A3C;padding:5px 14px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:rgba(255,255,255,.75);border-bottom:2px solid #F5C500}
+.w-nav{background:#fff;border-bottom:.5px solid #e0ddd8;padding:0 14px;display:flex;align-items:center;gap:10px;height:46px}
+.w-logo{font-size:15px;font-weight:700;color:#1A7A3C;white-space:nowrap}
+.w-search{flex:1;display:flex;border:1.5px solid #1A7A3C;border-radius:5px;overflow:hidden;height:30px}
+.w-search input{flex:1;border:none;outline:none;font-size:11px;padding:0 8px;background:#fff;color:#1a1a1a;font-family:inherit}
+.w-search-btn{background:#1A7A3C;color:#fff;border:none;padding:0 10px;font-size:12px;cursor:pointer}
+.w-nav-btns{display:flex;gap:6px}
+.wnb{font-size:10px;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap}
+.wnb-out{background:transparent;color:#1A7A3C;border:1.5px solid #1A7A3C}
+.wnb-yellow{background:#F5C500;color:#1a1a1a;border:none}
+.w-catbar{background:#fff;border-bottom:.5px solid #e0ddd8;padding:0 14px;display:flex;gap:0;overflow:hidden}
+.w-cat{font-size:10px;padding:7px 10px;color:#6B6760;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.w-cat.active{color:#1A7A3C;border-bottom-color:#1A7A3C;font-weight:600}
+.w-hero{background:linear-gradient(135deg,#1A7A3C,#0f5228);padding:14px;display:flex;justify-content:space-between;align-items:center}
+.w-hero h2{font-size:13px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px}
+.w-hero p{font-size:10px;color:rgba(255,255,255,.8)}
+.w-hstats{display:flex;gap:16px}
+.w-hs{text-align:center}
+.w-hs span:first-child{display:block;font-size:14px;font-weight:800;color:#F5C500}
+.w-hs span:last-child{font-size:9px;color:rgba(255,255,255,.75)}
+.w-postbtn{background:#F5C500;color:#1a1a1a;border:none;padding:8px 14px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.w-body{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 14px;background:#F4F2EE}
+.w-sidebar{display:flex;flex-direction:column;gap:8px}
+.w-sbox{background:#fff;border:.5px solid #e0ddd8;border-radius:6px;overflow:hidden}
+.w-stitle{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:7px 10px;border-bottom:.5px solid #e0ddd8;background:#F4F2EE;color:#6B6760}
+.w-si{display:flex;justify-content:space-between;font-size:10px;padding:5px 10px;color:#1a1a1a;cursor:pointer;border-bottom:.5px solid #f4f2ee}
+.w-si.active{background:#E8F5ED;color:#1A7A3C;font-weight:600}
+.w-sc{font-size:9px;color:#9B9790;background:#f4f2ee;padding:1px 5px;border-radius:10px}
+.w-main{}
+.w-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.w-tcount{font-size:10px;color:#6B6760}
+.w-tcount strong{color:#1a1a1a}
+.w-sort{font-size:9px;border:.5px solid #e0ddd8;border-radius:3px;padding:3px 6px;background:#fff}
+.w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.w-card{background:#fff;border:.5px solid #e0ddd8;border-radius:6px;overflow:hidden;cursor:pointer}
+.w-cimg{height:60px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;position:relative}
+.w-badge{position:absolute;top:4px;left:4px;font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px}
+.bn{background:#1A7A3C;color:#fff}
+.bh{background:#C0392B;color:#fff}
+.w-cbody{padding:6px 8px}
+.w-cprice{font-size:11px;font-weight:800;color:#1A7A3C}
+.w-ctitle{font-size:9px;color:#1a1a1a;line-height:1.35;margin:2px 0}
+.w-cmeta{font-size:8px;color:#9B9790;display:flex;justify-content:space-between}
+
+/* MODAL OVERLAY */
+.w-modal-overlay{background:rgba(0,0,0,.45);padding:10px;border-radius:6px;margin-top:10px}
+.w-modal{background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1fr 120px}
+.w-mleft{padding:10px}
+.w-mimg{background:#E3F2FD;border-radius:5px;height:80px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:8px}
+.w-mtitle{font-size:11px;font-weight:700;margin-bottom:2px}
+.w-mprice{font-size:14px;font-weight:800;color:#1A7A3C;margin-bottom:6px}
+.w-mdesc{font-size:9px;color:#6B6760;line-height:1.5;margin-bottom:8px}
+.w-mapbox{background:#E8F5ED;border:.5px solid #A8D5B5;border-radius:4px;height:60px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;cursor:pointer}
+.w-mapbox span:first-child{font-size:14px}
+.w-mapbox span:last-child{font-size:8px;color:#1A7A3C;font-weight:600}
+.w-mright{background:#F4F2EE;border-left:.5px solid #e0ddd8;padding:10px;display:flex;flex-direction:column;gap:8px}
+.w-seller{background:#fff;border:.5px solid #e0ddd8;border-radius:5px;padding:8px}
+.w-savatar{width:28px;height:28px;border-radius:50%;background:#E8F5ED;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:5px}
+.w-sname{font-size:10px;font-weight:700}
+.w-smeta{font-size:8px;color:#6B6760}
+.w-srating{font-size:9px;color:#F5C500;margin-top:2px}
+.w-cbtns{display:flex;flex-direction:column;gap:5px}
+.w-cbtn{font-size:9px;padding:6px;border-radius:4px;border:none;font-family:inherit;font-weight:700;cursor:pointer;text-align:center}
+.wcb-p{background:#1A7A3C;color:#fff}
+.wcb-m{background:#fff;color:#1A7A3C;border:1.5px solid #1A7A3C}
+.wcb-ai{background:#F5C500;color:#1a1a1a}
+.w-safety{background:#FFF8E1;border:.5px solid #FFD54F;border-radius:4px;padding:6px;font-size:8px;color:#7B6200;line-height:1.5}
+.w-mheader{padding:7px 10px;border-bottom:.5px solid #e0ddd8;display:flex;justify-content:space-between;align-items:center}
+.w-mheader h3{font-size:11px;font-weight:700}
+.w-mclose{background:none;border:none;font-size:14px;color:#6B6760;cursor:pointer}
+
+/* CHAT BUBBLE */
+.w-chat-wrap{position:relative;display:inline-block;float:right;margin:8px 14px}
+.w-ctoggle{width:40px;height:40px;border-radius:50%;background:#1A7A3C;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:none;box-shadow:0 3px 12px rgba(26,122,60,.3)}
+.w-cunread{position:absolute;top:-2px;right:-2px;background:#C0392B;color:#fff;font-size:8px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.w-cwindow{background:#fff;border:.5px solid #e0ddd8;border-radius:8px;width:200px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12);margin-bottom:6px}
+.w-cheader{background:#1A7A3C;padding:8px 10px;display:flex;align-items:center;gap:7px}
+.w-chav{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.w-chname{font-size:11px;font-weight:700;color:#fff}
+.w-chstatus{font-size:9px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:3px}
+.w-sdot{width:5px;height:5px;border-radius:50%;background:#7EF5A8}
+.w-cmsgs{padding:8px;display:flex;flex-direction:column;gap:5px;background:#F4F2EE;min-height:80px}
+.w-msg{font-size:9px;padding:5px 7px;border-radius:7px;line-height:1.45;max-width:90%}
+.w-msg-ai{background:#fff;border:.5px solid #e0ddd8;border-radius:7px 7px 7px 1px;align-self:flex-start;color:#1a1a1a}
+.w-msg-user{background:#1A7A3C;color:#fff;border-radius:7px 7px 1px 7px;align-self:flex-end}
+.w-csugs{padding:4px 8px 6px;display:flex;gap:4px;flex-wrap:wrap;background:#fff;border-top:.5px solid #e0ddd8}
+.w-csug{background:#E8F5ED;color:#1A7A3C;border:.5px solid rgba(26,122,60,.2);border-radius:50px;font-size:8px;padding:3px 7px}
+.w-cinput{display:flex;gap:5px;padding:6px 8px;border-top:.5px solid #e0ddd8;background:#fff}
+.w-ci{flex:1;border:.5px solid #e0ddd8;border-radius:12px;padding:4px 8px;font-size:9px;font-family:inherit;outline:none;background:#F4F2EE}
+.w-csend{background:#1A7A3C;color:#fff;border:none;width:22px;height:22px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+
+/* FOOTER */
+.w-footer{background:#1A1A1A;padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px}
+.w-fcol h4{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:7px;font-weight:700}
+.w-fcol a{display:block;font-size:9px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:4px}
+.w-fbottom{background:#111;padding:7px 14px;display:flex;justify-content:space-between;font-size:8px;color:rgba(255,255,255,.35)}
+
+/* ── MOBILE MOCKUP ── */
+.mobile-area{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.phone-device{background:var(--color-background-secondary);padding:12px;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary)}
+.phone-outer{width:180px;background:#0f0f0f;border-radius:26px;border:2px solid #333;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.phone-notch{height:22px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;gap:4px}
+.p-notch-cam{width:7px;height:7px;border-radius:50%;background:#333}
+.p-notch-bar{width:50px;height:4px;border-radius:2px;background:#333}
+.p-screen{background:#F4F2EE}
+.p-nav{background:#fff;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:.5px solid #e0ddd8}
+.p-logo{font-size:12px;font-weight:800;color:#1A7A3C}
+.p-icons{display:flex;gap:4px}
+.p-icon{width:20px;height:20px;background:#F4F2EE;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#6B6760}
+.p-hero{background:linear-gradient(135deg,#1A7A3C,#0f5228);padding:10px;text-align:center}
+.p-hero h3{font-size:11px;font-weight:800;color:#fff;margin-bottom:3px}
+.p-hero p{font-size:8px;color:rgba(255,255,255,.8);margin-bottom:7px}
+.p-search-bar{background:rgba(255,255,255,.15);border-radius:5px;padding:5px 8px;font-size:9px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:5px}
+.p-hstats{display:flex;justify-content:center;gap:14px;margin-top:7px}
+.p-hs{text-align:center}
+.p-hs span:first-child{display:block;font-size:12px;font-weight:800;color:#F5C500}
+.p-hs span:last-child{font-size:7px;color:rgba(255,255,255,.7)}
+.p-cats{padding:6px 8px;display:flex;gap:5px;overflow:hidden;background:#fff;border-bottom:.5px solid #e0ddd8}
+.p-cat{font-size:8px;padding:3px 7px;border-radius:50px;background:#F4F2EE;color:#6B6760;white-space:nowrap}
+.p-cat.active{background:#1A7A3C;color:#fff;font-weight:600}
+.p-listings{padding:8px;display:flex;flex-direction:column;gap:6px}
+.p-card{background:#fff;border:.5px solid #e0ddd8;border-radius:7px;display:flex;gap:7px;align-items:center;padding:6px 7px}
+.p-cicon{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.p-cinfo h4{font-size:9px;font-weight:600;margin-bottom:2px;color:#1a1a1a}
+.p-cinfo p{font-size:8px;color:#6B6760}
+.p-cprice{margin-left:auto;font-size:10px;font-weight:800;color:#1A7A3C;white-space:nowrap;flex-shrink:0}
+.p-tabs{background:#fff;border-top:.5px solid #e0ddd8;display:flex;justify-content:space-around;padding:5px 0}
+.p-tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;color:#6B6760}
+.p-tab.active{color:#1A7A3C}
+.p-tab-icon{font-size:14px}
+.p-chat-btn{position:absolute;bottom:28px;right:8px;width:28px;height:28px;border-radius:50%;background:#1A7A3C;display:flex;align-items:center;justify-content:center;font-size:13px;border:none;box-shadow:0 3px 8px rgba(26,122,60,.4)}
+
+/* CHAT SCREEN */
+.p-chat-screen{background:#F4F2EE}
+.p-chat-header{background:#1A7A3C;padding:7px 10px;display:flex;align-items:center;gap:7px}
+.p-chat-back{color:#fff;font-size:14px;background:none;border:none;cursor:pointer;line-height:1}
+.p-chat-av{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px}
+.p-chat-name{font-size:10px;font-weight:700;color:#fff}
+.p-chat-status{font-size:8px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:3px}
+.p-chat-msgs{padding:8px;display:flex;flex-direction:column;gap:5px;min-height:100px}
+.p-msg{font-size:8px;padding:5px 7px;border-radius:8px;line-height:1.45;max-width:85%}
+.p-msg-ai{background:#fff;border:.5px solid #e0ddd8;border-radius:8px 8px 8px 1px;align-self:flex-start;color:#1a1a1a}
+.p-msg-me{background:#1A7A3C;color:#fff;border-radius:8px 8px 1px 8px;align-self:flex-end}
+.p-chat-input{display:flex;gap:5px;padding:6px;border-top:.5px solid #e0ddd8;background:#fff}
+.p-ci{flex:1;border:.5px solid #e0ddd8;border-radius:12px;padding:4px 8px;font-size:8px;background:#F4F2EE;color:#6B6760}
+.p-csend{background:#1A7A3C;color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* MAP SCREEN */
+.p-map-header{background:#1A7A3C;padding:7px 10px;display:flex;align-items:center;gap:7px}
+.p-map-back{color:#fff;font-size:14px;background:none;border:none;cursor:pointer}
+.p-map-title{font-size:10px;font-weight:700;color:#fff}
+.p-map-area{background:#c8e6c9;height:100px;position:relative;overflow:hidden}
+.p-map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);background-size:14px 14px}
+.p-map-road-h{position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.6);top:50%}
+.p-map-road-v{position:absolute;top:0;bottom:0;width:3px;background:rgba(255,255,255,.6);left:40%}
+.p-map-marker{position:absolute;top:38px;left:38px;display:flex;flex-direction:column;align-items:center;gap:0}
+.p-map-pin{width:20px;height:20px;background:#C0392B;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.p-map-label{background:#fff;border-radius:3px;padding:2px 5px;font-size:7px;font-weight:700;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.2);margin-top:4px}
+.p-map-bottom{background:#fff;border-top:.5px solid #e0ddd8;padding:8px}
+.p-map-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.p-map-loc{font-size:9px;font-weight:600;color:#1a1a1a}
+.p-map-dist{font-size:8px;color:#1A7A3C;font-weight:600}
+.p-map-btn{width:100%;background:#1A7A3C;color:#fff;border:none;padding:6px;border-radius:4px;font-size:9px;font-weight:700;font-family:inherit;cursor:pointer}
+
+/* SCREENS NAV */
+.screens-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.screen-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.stab{font-size:10px;padding:4px 10px;border-radius:50px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary);cursor:pointer;font-family:inherit}
+.stab.active{background:#1A7A3C;color:#fff;border-color:#1A7A3C}
+</style>
+
+<h2 class="sr-only">ሱቅ.et — Amharic Ethiopian marketplace preview showing web and mobile app screens</h2>
+
+<div class="preview-wrap">
+
+<!-- WEB SECTION -->
+<div>
+  <div class="label-row">
+    <span class="device-label">ድረ-ገጽ</span>
+    <span class="device-pill">Web — Blocket ቅርጽ</span>
+  </div>
+
+  <div class="web-frame">
+    <!-- Top Bar -->
+    <div class="w-topbar">
+      <div style="display:flex;gap:12px">
+        <span>🇪🇹 ኢትዮጵያ</span><span>ስለ እኛ</span><span>ደህንነት</span><span>እርዳታ</span>
+      </div>
+      <div style="display:flex;gap:12px"><span>አዲስ አበባ ▾</span><span>አማርኛ ▾</span></div>
+    </div>
+
+    <!-- Nav -->
+    <div class="w-nav">
+      <div class="w-logo">🇪🇹 ሱቅ.et</div>
+      <div class="w-search">
+        <input placeholder="ምን እየፈለጉ ነው? ሞባይል, መኪና, ቤት...">
+        <button class="w-search-btn">🔍</button>
+      </div>
+      <div class="w-nav-btns">
+        <button class="wnb wnb-out">ግባ</button>
+        <button class="wnb wnb-yellow">+ አስታወቂያ ለጥፍ</button>
+      </div>
+    </div>
+
+    <!-- Cat Bar -->
+    <div class="w-catbar">
+      <div class="w-cat active">🏠 ሁሉም</div>
+      <div class="w-cat">📱 ኤሌክትሮኒክስ</div>
+      <div class="w-cat">🚗 ተሽከርካሪ</div>
+      <div class="w-cat">🏡 ቤት ና መሬት</div>
+      <div class="w-cat">👗 ልብስ</div>
+      <div class="w-cat">🛋️ እቃዎች</div>
+      <div class="w-cat">💼 ንግድ</div>
+      <div class="w-cat">🌾 እርሻ</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="w-hero">
+      <div>
+        <h2>ኢትዮጵያ ትልቅ የሆነ ሱቅ —<br>ገዛ፣ ሸጥ፣ ተገናኝ።</h2>
+        <p>ከ48,000+ አስታወቂያ ውስጥ ፈልጉ</p>
+      </div>
+      <div class="w-hstats">
+        <div class="w-hs"><span>48K+</span><span>አስታወቂያ</span></div>
+        <div class="w-hs"><span>320K</span><span>ተጠቃሚዎች</span></div>
+        <div class="w-hs"><span>11</span><span>ክልሎች</span></div>
+      </div>
+      <button class="w-postbtn">+ አስታወቂያ ለጥፍ — ነፃ!</button>
+    </div>
+
+    <!-- Body -->
+    <div class="w-body">
+      <!-- Sidebar -->
+      <div class="w-sidebar">
+        <div class="w-sbox">
+          <div class="w-stitle">ምድቦች</div>
+          <div class="w-si active"><span>🏠 ሁሉም</span><span class="w-sc">48,412</span></div>
+          <div class="w-si"><span>📱 ኤሌክትሮኒክስ</span><span class="w-sc">9,210</span></div>
+          <div class="w-si"><span>🚗 ተሽከርካሪ</span><span class="w-sc">6,840</span></div>
+          <div class="w-si"><span>🏡 ቤት ና መሬት</span><span class="w-sc">5,320</span></div>
+          <div class="w-si"><span>👗 ልብስ</span><span class="w-sc">8,100</span></div>
+          <div class="w-si"><span>🛋️ እቃዎች</span><span class="w-sc">4,200</span></div>
+          <div class="w-si"><span>💼 ንግድ</span><span class="w-sc">3,800</span></div>
+          <div class="w-si"><span>🌾 እርሻ</span><span class="w-sc">2,900</span></div>
+        </div>
+        <div class="w-sbox">
+          <div class="w-stitle">ዋጋ ማጣሪያ</div>
+          <div style="padding:8px 10px;display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:9px;color:#6B6760;font-weight:600">ዋጋ (ብር)</div>
+            <div style="display:flex;gap:5px;align-items:center;font-size:9px;color:#6B6760">
+              <div style="flex:1;border:.5px solid #e0ddd8;border-radius:3px;padding:3px 5px;background:#F4F2EE;font-size:9px">ከ</div>—
+              <div style="flex:1;border:.5px solid #e0ddd8;border-radius:3px;padding:3px 5px;background:#F4F2EE;font-size:9px">እስከ</div>
+            </div>
+            <div style="font-size:9px;color:#6B6760;font-weight:600;margin-top:3px">ክልል</div>
+            <div style="background:#F4F2EE;border:.5px solid #e0ddd8;border-radius:3px;padding:3px 5px;font-size:9px;color:#1a1a1a">አዲስ አበባ ▾</div>
+            <div style="background:#1A7A3C;color:#fff;border:none;padding:5px;border-radius:3px;font-size:9px;font-weight:700;text-align:center">ማጣሪያ ተጠቀም</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listings -->
+      <div class="w-main">
+        <div class="w-toolbar">
+          <div class="w-tcount"><strong>24</strong> አስታወቂያዎች ተገኙ</div>
+          <div style="display:flex;gap:5px;align-items:center">
+            <select class="w-sort"><option>አዲሶቹ መጀመሪያ</option></select>
+            <div style="display:flex;border:.5px solid #e0ddd8;border-radius:3px;overflow:hidden">
+              <div style="padding:3px 6px;background:#1A7A3C;color:#fff;font-size:11px">⊞</div>
+              <div style="padding:3px 6px;background:#fff;color:#6B6760;font-size:11px">≡</div>
+            </div>
+          </div>
+        </div>
+        <div class="w-grid">
+          <div class="w-card"><div class="w-cimg" style="background:#E3F2FD">📱<span class="w-badge bn">አዲስ</span></div><div class="w-cbody"><div class="w-cprice">ብር 18,500</div><div class="w-ctitle">Samsung Galaxy A54</div><div class="w-cmeta"><span>📍ቦሌ</span><span>ዛሬ</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#FFF3E0">🚗<span class="w-badge bh">ታዋቂ</span></div><div class="w-cbody"><div class="w-cprice">ብር 1,450,000</div><div class="w-ctitle">Toyota Corolla 2019</div><div class="w-cmeta"><span>📍ለቡ</span><span>ትናንት</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#E8F5E9">🏡</div><div class="w-cbody"><div class="w-cprice">ብር 15,000/ወር</div><div class="w-ctitle">3 ክፍል ቤት ለኪራይ</div><div class="w-cmeta"><span>📍ጀሞ</span><span>2 ቀን</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#F3E5F5">💻<span class="w-badge bn">አዲስ</span></div><div class="w-cbody"><div class="w-cprice">ብር 65,000</div><div class="w-ctitle">MacBook Air M2 2023</div><div class="w-cmeta"><span>📍ሚካዔል</span><span>ዛሬ</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#FCE4EC">👗</div><div class="w-cbody"><div class="w-cprice">ብር 2,800</div><div class="w-ctitle">ሀበሻ ቀሚስ — ሴቶች</div><div class="w-cmeta"><span>📍ፒያሳ</span><span>3 ቀን</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#FFF8E1">🛋️<span class="w-badge bh">ቅናሽ</span></div><div class="w-cbody"><div class="w-cprice">ብር 22,000</div><div class="w-ctitle">L-Shape ሶፋ ቡናማ</div><div class="w-cmeta"><span>📍ሰሚት</span><span>1 ሳምንት</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#E0F7FA">📷<span class="w-badge bn">አዲስ</span></div><div class="w-cbody"><div class="w-cprice">ብር 48,000</div><div class="w-ctitle">Canon EOS R50 ካሜራ</div><div class="w-cmeta"><span>📍ሜክሲኮ</span><span>ዛሬ</span></div></div></div>
+          <div class="w-card"><div class="w-cimg" style="background:#F1F8E9">🌾</div><div class="w-cbody"><div class="w-cprice">ብር 8,500</div><div class="w-ctitle">ኦርጋኒክ ቡና — 50ኪግ</div><div class="w-cmeta"><span>📍ጅማ</span><span>2 ቀን</span></div></div></div>
+        </div>
+
+        <!-- Listing Modal Preview -->
+        <div style="margin-top:12px">
+          <div style="font-size:9px;font-weight:700;color:#6B6760;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">አስታወቂያ ዝርዝር (ሲከፈት)</div>
+          <div class="w-modal-overlay">
+            <div class="w-modal">
+              <div class="w-mleft">
+                <div class="w-mheader" style="padding:7px 10px;border-bottom:.5px solid #e0ddd8;display:flex;justify-content:space-between">
+                  <span style="font-size:10px;font-weight:700">Samsung Galaxy A54</span>
+                  <button class="w-mclose">✕</button>
+                </div>
+                <div style="padding:10px">
+                  <div class="w-mimg">📱</div>
+                  <div class="w-mprice">ብር 18,500</div>
+                  <div class="w-mdesc">Samsung Galaxy A54 5G, 256GB, ጥቁር ቀለም. ሳጥኑ ያልተነካ. ዋስትና አለ.</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
+                    <div style="background:#F4F2EE;border-radius:3px;padding:5px 7px"><div style="font-size:8px;color:#9B9790;text-transform:uppercase;letter-spacing:.05em">ሁኔታ</div><div style="font-size:10px;font-weight:600">አዲስ</div></div>
+                    <div style="background:#F4F2EE;border-radius:3px;padding:5px 7px"><div style="font-size:8px;color:#9B9790;text-transform:uppercase;letter-spacing:.05em">ብራንድ</div><div style="font-size:10px;font-weight:600">Samsung</div></div>
+                  </div>
+                  <!-- Map Box -->
+                  <div style="font-size:9px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:4px">📍 አዲስ አበባ, ቦሌ</div>
+                  <div class="w-mapbox">
+                    <span>🗺️</span>
+                    <span>Google Maps — ካርታ ለማሳየት ጫን</span>
+                    <div style="display:flex;gap:6px;margin-top:4px">
+                      <div style="background:#4285F4;color:#fff;font-size:7px;padding:2px 6px;border-radius:2px;font-weight:700">Google Maps</div>
+                      <div style="background:#34A853;color:#fff;font-size:7px;padding:2px 6px;border-radius:2px;font-weight:700">9.0105° N, 38.7636° E</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-mright">
+                <div class="w-seller">
+                  <div class="w-savatar">👨‍💼</div>
+                  <div class="w-sname">ቴዎድሮስ አ.</div>
+                  <div class="w-smeta">አዲስ አበባ · አባልነት 2022</div>
+                  <div class="w-srating">★★★★☆ (4.3)</div>
+                </div>
+                <div class="w-cbtns">
+                  <button class="w-cbtn wcb-p">📞 ስልክ ቁጥር አሳይ</button>
+                  <button class="w-cbtn wcb-m">💬 ሻጩን ያነጋግሩ</button>
+                  <button class="w-cbtn wcb-ai">🤖 AI እርዳታ ጠይቅ</button>
+                </div>
+                <div class="w-safety">⚠️ <strong>ደህንነት:</strong> ምርቱን ከማስረከቡ በፊት ምረምሩ። ሕዝባዊ ቦታ ይምረጡ።</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Bubble -->
+    <div style="position:relative;background:#F4F2EE;padding:8px 14px;border-top:.5px solid #e0ddd8;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px">
+      <div class="w-cwindow">
+        <div class="w-cheader">
+          <div class="w-chav">🤖</div>
+          <div>
+            <div class="w-chname">ሱቅ AI ረዳት</div>
+            <div class="w-chstatus"><span class="w-sdot"></span>አሁን ዝግጁ ነኝ</div>
+          </div>
+        </div>
+        <div class="w-cmsgs">
+          <div class="w-msg w-msg-ai">ሰላም! 👋 ዛሬ ምን ልረዳዎ?<br>ምርቶችን፣ ዋጋ ያነጻጽሩ<br>ወይም ደህንነት ጥቆማ ጠይቁ።</div>
+          <div class="w-msg w-msg-user">ደህንነት ምክር ስጠኝ</div>
+          <div class="w-msg w-msg-ai">✅ ሕዝባዊ ቦታ ይምረጡ። ቅድሚያ ክፍያ አይፈጸም። ምርቱን አስቀድሞ ያረጋግጡ!</div>
+        </div>
+        <div class="w-csugs">
+          <span class="w-csug">ዋጋ ያነጻጽሩ</span>
+          <span class="w-csug">ሻጭ ሁን</span>
+          <span class="w-csug">ቅርብ ሻጭ</span>
+        </div>
+        <div class="w-cinput">
+          <div class="w-ci">ጥያቄ ይጻፉ...</div>
+          <button class="w-csend">➤</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+        <div style="font-size:8px;color:#6B6760">AI ቻት</div>
+        <div style="position:relative">
+          <button class="w-ctoggle">🤖</button>
+          <div class="w-cunread">1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="w-footer">
+      <div class="w-fcol">
+        <div style="font-size:14px;font-weight:800;color:#F5C500;margin-bottom:6px">🇪🇹 ሱቅ.et</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.5);line-height:1.6">ኢትዮጵያ ውስጥ ትልቁ የኦንላይን ገበያ። ሁሉም ዓይነት ምርት ከሁሉም ክልሎች።</div>
+      </div>
+      <div class="w-fcol"><h4>ምድቦች</h4><a href="#">ኤሌክትሮኒክስ</a><a href="#">ተሽከርካሪዎች</a><a href="#">ቤት ና መሬት</a><a href="#">ልብስ</a><a href="#">እርሻ</a></div>
+      <div class="w-fcol"><h4>ረዳታ</h4><a href="#">እንዴት ይሸጣሉ?</a><a href="#">ደህንነት ምክሮች</a><a href="#">ሪፖርት ያድርጉ</a><a href="#">ክፍያ ዘዴዎች</a></div>
+      <div class="w-fcol"><h4>ሱቅ.et</h4><a href="#">ስለ እኛ</a><a href="#">ግንኙነት</a><a href="#">ፖሊሲ</a><a href="#">ሥራ ሀሳቦች</a></div>
+    </div>
+    <div class="w-fbottom">
+      <span>© 2026 ሱቅ.et — ሁሉም መብቶች የተጠበቁ ናቸው 🇪🇹</span>
+      <span>አዲስ አበባ፣ ኢትዮጵያ</span>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE SECTION -->
+<div>
+  <div class="label-row">
+    <span class="device-label">ሞባይል አፕ</span>
+    <span class="device-pill">iOS & Android</span>
+  </div>
+
+  <div class="mobile-area">
+
+    <!-- Phone 1: Home -->
+    <div class="phone-device">
+      <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-align:center">ዋና ገጽ</div>
+      <div class="phone-outer">
+        <div class="phone-notch">
+          <div class="p-notch-cam"></div>
+          <div class="p-notch-bar"></div>
+          <div class="p-notch-cam"></div>
+        </div>
+        <div class="p-screen">
+          <div class="p-nav">
+            <div class="p-logo">🇪🇹 ሱቅ.et</div>
+            <div class="p-icons">
+              <div class="p-icon">🔔</div>
+              <div class="p-icon">👤</div>
+            </div>
+          </div>
+          <div class="p-hero">
+            <h3>ዛሬ ምን ይፈልጋሉ?</h3>
+            <p>48,000+ ምርቶች ዝግጁ ናቸው</p>
+            <div class="p-search-bar">🔍 <span>ፈልጉ...</span></div>
+            <div class="p-hstats">
+              <div class="p-hs"><span>48K+</span><span>አስታወቂያ</span></div>
+              <div class="p-hs"><span>320K</span><span>ተጠቃሚ</span></div>
+              <div class="p-hs"><span>11</span><span>ክልሎች</span></div>
+            </div>
+          </div>
+          <div class="p-cats">
+            <div class="p-cat active">🏠 ሁሉም</div>
+            <div class="p-cat">📱 ሞባይል</div>
+            <div class="p-cat">🚗 መኪና</div>
+            <div class="p-cat">🏡 ቤት</div>
+          </div>
+          <div class="p-listings">
+            <div class="p-card">
+              <div class="p-cicon" style="background:#E3F2FD">📱</div>
+              <div class="p-cinfo"><h4>Samsung Galaxy A54</h4><p>አዲስ አበባ, ቦሌ · ዛሬ</p></div>
+              <div class="p-cprice">ብር 18,500</div>
+            </div>
+            <div class="p-card">
+              <div class="p-cicon" style="background:#FFF3E0">🚗</div>
+              <div class="p-cinfo"><h4>Toyota Corolla 2019</h4><p>አዲስ አበባ, ለቡ · ትናንት</p></div>
+              <div class="p-cprice">ብር 1.45M</div>
+            </div>
+            <div class="p-card">
+              <div class="p-cicon" style="background:#E8F5E9">🏡</div>
+              <div class="p-cinfo"><h4>3 ክፍል ቤት ለኪራይ</h4><p>አዲስ አበባ, ጀሞ · 2 ቀን</p></div>
+              <div class="p-cprice">ብር 15K/ወር</div>
+            </div>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab active"><div class="p-tab-icon">🏠</div>ዋና</div>
+            <div class="p-tab"><div class="p-tab-icon">🏪</div>ሱቅ</div>
+            <div class="p-tab"><div class="p-tab-icon">❤️</div>ፍቅር</div>
+            <div class="p-tab"><div class="p-tab-icon">🤖</div>AI</div>
+            <div class="p-tab"><div class="p-tab-icon">👤</div>እኔ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 2: AI Chat -->
+    <div class="phone-device">
+      <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-align:center">AI ቻት ስክሪን</div>
+      <div class="phone-outer">
+        <div class="phone-notch">
+          <div class="p-notch-cam"></div>
+          <div class="p-notch-bar"></div>
+          <div class="p-notch-cam"></div>
+        </div>
+        <div class="p-screen">
+          <div class="p-chat-header">
+            <button class="p-chat-back">←</button>
+            <div class="p-chat-av">🤖</div>
+            <div>
+              <div class="p-chat-name">ሱቅ AI ረዳት</div>
+              <div class="p-chat-status"><span class="w-sdot"></span>አሁን ዝግጁ</div>
+            </div>
+          </div>
+          <div class="p-chat-msgs">
+            <div class="p-msg p-msg-ai">ሰላም! 👋 እኔ ሱቅ.et AI ረዳት ነኝ።<br>ዛሬ ምን ልረዳዎ?</div>
+            <div class="p-msg p-msg-me">Samsung ስልክ ዋጋ ስንት ነው?</div>
+            <div class="p-msg p-msg-ai">Samsung Galaxy A54 ዋጋ ብር 18,500 ነው። ቦሌ አካባቢ ይሸጣል። ዝርዝር ካርዱን ልክፈትልዎ?</div>
+            <div class="p-msg p-msg-me">አዎ ልክፈተው</div>
+            <div class="p-msg p-msg-ai">ካርዱ ተከፈተ! 📱 ሻጩን ለማነጋገር ስልክ ቁጥሩን ይጫኑ ወይም ቀጥታ ይልኩ።</div>
+          </div>
+          <div style="padding:5px 8px;display:flex;gap:4px;flex-wrap:wrap;background:#fff;border-top:.5px solid #e0ddd8">
+            <span style="background:#E8F5ED;color:#1A7A3C;border:.5px solid rgba(26,122,60,.2);border-radius:50px;font-size:7px;padding:3px 6px">ዋጋ ያነጻጽሩ</span>
+            <span style="background:#E8F5ED;color:#1A7A3C;border:.5px solid rgba(26,122,60,.2);border-radius:50px;font-size:7px;padding:3px 6px">ደህንነት ምክር</span>
+            <span style="background:#E8F5ED;color:#1A7A3C;border:.5px solid rgba(26,122,60,.2);border-radius:50px;font-size:7px;padding:3px 6px">ሻጭ ሁን</span>
+          </div>
+          <div class="p-chat-input">
+            <div class="p-ci">ጥያቄ ይጻፉ...</div>
+            <button class="p-csend">➤</button>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab"><div class="p-tab-icon">🏠</div>ዋና</div>
+            <div class="p-tab"><div class="p-tab-icon">🏪</div>ሱቅ</div>
+            <div class="p-tab"><div class="p-tab-icon">❤️</div>ፍቅር</div>
+            <div class="p-tab active"><div class="p-tab-icon">🤖</div>AI</div>
+            <div class="p-tab"><div class="p-tab-icon">👤</div>እኔ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 3: Map / Meet -->
+    <div class="phone-device">
+      <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-align:center">Google Maps — ቦታ</div>
+      <div class="phone-outer">
+        <div class="phone-notch">
+          <div class="p-notch-cam"></div>
+          <div class="p-notch-bar"></div>
+          <div class="p-notch-cam"></div>
+        </div>
+        <div class="p-screen">
+          <div class="p-map-header">
+            <button class="p-map-back">←</button>
+            <div class="p-map-title">📍 የቦታ ካርታ — ቦሌ</div>
+          </div>
+          <!-- Map visual -->
+          <div class="p-map-area">
+            <div class="p-map-grid"></div>
+            <div class="p-map-road-h"></div>
+            <div class="p-map-road-v"></div>
+            <!-- streets -->
+            <div style="position:absolute;top:25%;left:0;right:0;height:2px;background:rgba(255,255,255,.4)"></div>
+            <div style="position:absolute;top:75%;left:0;right:0;height:2px;background:rgba(255,255,255,.4)"></div>
+            <div style="position:absolute;left:70%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.4)"></div>
+            <!-- Marker -->
+            <div class="p-map-marker">
+              <div class="p-map-pin"></div>
+              <div class="p-map-label">Samsung A54 — ሻጭ</div>
+            </div>
+            <!-- Google Maps watermark -->
+            <div style="position:absolute;bottom:4px;right:6px;background:rgba(255,255,255,.85);border-radius:2px;padding:1px 4px;font-size:7px;color:#333;font-weight:600">Google Maps</div>
+            <!-- Scale bar -->
+            <div style="position:absolute;bottom:4px;left:6px;display:flex;flex-direction:column;gap:1px">
+              <div style="width:30px;height:2px;background:#333;border-radius:1px"></div>
+              <div style="font-size:6px;color:#333">500 ሜ</div>
+            </div>
+          </div>
+          <div class="p-map-bottom">
+            <div class="p-map-info">
+              <div>
+                <div class="p-map-loc">ቦሌ ሮድ, አዲስ አበባ</div>
+                <div style="font-size:7px;color:#6B6760">9.0105° N, 38.7636° E</div>
+              </div>
+              <div class="p-map-dist">1.2 ኪሜ</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px">
+              <div style="background:#E8F5ED;border:.5px solid #A8D5B5;border-radius:3px;padding:5px;text-align:center;font-size:8px;font-weight:600;color:#1A7A3C">🗺️ አቅጣጫ</div>
+              <div style="background:#FFF8E1;border:.5px solid #FFD54F;border-radius:3px;padding:5px;text-align:center;font-size:8px;font-weight:600;color:#7B6200">📍 ማሻሻል</div>
+            </div>
+            <button class="p-map-btn">ሻጩን ይተውሉ — ቦሌ</button>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab"><div class="p-tab-icon">🏠</div>ዋና</div>
+            <div class="p-tab active"><div class="p-tab-icon">🏪</div>ሱቅ</div>
+            <div class="p-tab"><div class="p-tab-icon">❤️</div>ፍቅር</div>
+            <div class="p-tab"><div class="p-tab-icon">🤖</div>AI</div>
+            <div class="p-tab"><div class="p-tab-icon">👤</div>እኔ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
